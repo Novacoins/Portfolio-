@@ -140,17 +140,15 @@ export const projects: Project[] = [
     slug: "game-zone",
     title: "Game Zone",
     cat: "Games",
-    tag: "Coming Soon",
-    status: "Coming Soon",
+    tag: "Launched",
+    status: "Live",
     short:
       "An all-in-one gaming and entertainment hub featuring instant-play arcade games, puzzles, reward systems, and social leaderboards.",
     overview:
-      "Game Zone is an upcoming mobile gaming destination currently under official review on the Google Play Store. Designed to bring instant entertainment to players of all ages, Game Zone curates a rich universe of arcade challenges, brain-teasing puzzles, interactive reward systems, and community leaderboards. Players enjoy lightning-fast game loading, synchronized progress, achievements, and rewarding daily quests.",
+      "Game Zone is an officially published mobile gaming destination live on the Google Play Store. Designed to bring instant entertainment to players of all ages, Game Zone curates a rich universe of arcade challenges, brain-teasing puzzles, interactive reward systems, and community leaderboards. Players enjoy lightning-fast game loading, synchronized progress, achievements, and rewarding daily quests.",
     image: "https://i.postimg.cc/kgS2QRyQ/file-0000000071c881f4bb5e632ea842a529.png",
     icon: "https://i.postimg.cc/kgS2QRyQ/file-0000000071c881f4bb5e632ea842a529.png",
     featureGraphic: "https://i.postimg.cc/HkMrw8tQ/file-00000000c590824680af0f3b2ad54f51.png",
-    reviewNotice:
-      "Game Zone is currently under review on Google Play. Stay tuned for its official release.",
     screenshots: [
       "https://i.postimg.cc/2SW1QLxB/file-00000000a6e481f4a0c3961080071a99.png",
       "https://i.postimg.cc/NjXK62x7/file-00000000a0108210aed2b24f725efc75.png",
@@ -173,12 +171,12 @@ export const projects: Project[] = [
     technologies: ["Flutter", "Dart", "Firebase", "Game Services", "AdMob"],
     platform: "Android",
     category: "Games",
-    version: "1.0.0 (Review)",
+    version: "10.9",
     stats: [
-      { label: "Release Status", value: "Coming Soon", backgroundImage: perfDownloadsBg },
-      { label: "Google Play Review", value: "In Progress", backgroundImage: perfMaintainedBg },
+      { label: "Downloads", value: "50+", backgroundImage: perfDownloadsBg },
+      { label: "Google Play Status", value: "Live", backgroundImage: perfMaintainedBg },
       { label: "Game Library", value: "Multi-Game", backgroundImage: gamesBg },
-      { label: "Target Platform", value: "Google Play", backgroundImage: perfStabilityBg },
+      { label: "Platform", value: "Google Play", backgroundImage: perfStabilityBg },
     ],
     process: defaultProcess,
     challenges: [
@@ -191,6 +189,7 @@ export const projects: Project[] = [
         body: "Designed unified player profiles with tamper-resistant local cache and real-time cloud sync for high scores and level progression.",
       },
     ],
+    download: "https://play.google.com/store/apps/details?id=com.novastudio.gamezone",
   },
   {
     slug: "nova-numerology-astrology",

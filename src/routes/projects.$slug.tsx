@@ -138,25 +138,43 @@ function ProjectPage() {
                   {isPublishedOnGooglePlay(p) && <GooglePlayIcon className="h-3 w-3 shrink-0" />}
                   {p.cat}
                 </span>
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur ${
-                    statusStyles[p.status] ?? statusStyles.Live
-                  }`}
-                >
-                  {p.status === "Live" ? (
-                    <>
-                      <span className="h-2 w-2 rounded-full bg-white" />
-                      {isPublishedOnGooglePlay(p) ? "LIVE ON GOOGLE PLAY" : "LIVE"}
-                    </>
-                  ) : p.status === "Coming Soon" ? (
-                    <>
-                      <Clock className="h-3 w-3 text-amber-300" />
-                      COMING SOON
-                    </>
-                  ) : (
-                    <>● {p.status}</>
-                  )}
-                </span>
+                {p.slug === "game-zone" && p.download ? (
+                  <a
+                    href={p.download}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur transition-transform hover:scale-105 ${
+                      statusStyles[p.status] ?? statusStyles.Live
+                    }`}
+                  >
+                    <span className="h-2 w-2 rounded-full bg-white" />
+                    <GooglePlayIcon className="h-3 w-3 shrink-0" />
+                    LIVE ON GOOGLE PLAY
+                  </a>
+                ) : (
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur ${
+                      statusStyles[p.status] ?? statusStyles.Live
+                    }`}
+                  >
+                    {p.status === "Live" ? (
+                      <>
+                        <span className="h-2 w-2 rounded-full bg-white" />
+                        {isPublishedOnGooglePlay(p) && (
+                          <GooglePlayIcon className="h-3 w-3 shrink-0" />
+                        )}
+                        {isPublishedOnGooglePlay(p) ? "LIVE ON GOOGLE PLAY" : "LIVE"}
+                      </>
+                    ) : p.status === "Coming Soon" ? (
+                      <>
+                        <Clock className="h-3 w-3 text-amber-300" />
+                        COMING SOON
+                      </>
+                    ) : (
+                      <>● {p.status}</>
+                    )}
+                  </span>
+                )}
               </div>
 
               <div className="mt-5 flex items-center gap-4 sm:gap-5">

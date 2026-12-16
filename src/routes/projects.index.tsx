@@ -8,7 +8,7 @@ import { FloatingActions } from "@/components/portfolio/FloatingActions";
 import { BottomNav } from "@/components/portfolio/BottomNav";
 import { SectionLabel } from "@/components/portfolio/About";
 import { projects, globalProjectPerformance } from "@/components/portfolio/projects-data";
-import { ProjectCardBadgeBar } from "@/components/portfolio/ProjectBadges";
+import { GooglePlayIcon, ProjectCardBadgeBar } from "@/components/portfolio/ProjectBadges";
 import { ResilientImage } from "@/components/portfolio/ResilientImage";
 import workspaceBg from "@/assets/images/project_perf_workspace_bg_1786918139395.jpg";
 
@@ -155,144 +155,218 @@ function ProjectsPage() {
 
           {/* Launched Projects Grid */}
           <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((p, i) => (
-              <motion.article
-                key={p.slug}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
-                whileHover={{ y: -6 }}
-                className="group relative flex flex-col overflow-hidden rounded-3xl border border-border/70 bg-surface/65 shadow-xl backdrop-blur-xl transition-all duration-300 hover:border-gold/60 hover:shadow-[0_20px_60px_-20px_rgba(255,215,0,0.35)]"
-              >
-                {/* Thumbnail Image Link */}
-                <Link
-                  to="/projects/$slug"
-                  params={{ slug: p.slug }}
-                  className="relative flex aspect-[5/4] flex-col overflow-hidden bg-[#0b0a08]"
+            {filteredProjects.map((p, i) => {
+              const isGameZone = p.slug === "game-zone" && Boolean(p.download);
+              const mediaIcon = (
+                <div className="relative z-10 flex flex-1 items-center justify-center px-3.5 pb-3.5 pt-1 overflow-hidden">
+                  <ResilientImage
+                    src={p.icon || p.image}
+                    alt={`${p.title} application icon`}
+                    width={512}
+                    height={512}
+                    loading="lazy"
+                    fallbackLabel="App icon"
+                    containerClassName="relative h-full w-auto max-w-full aspect-square overflow-hidden rounded-[1.45rem] border border-gold/40 bg-black/50 shadow-[0_18px_45px_rgba(0,0,0,0.85),0_0_32px_rgba(255,215,0,0.2)] transition-all duration-500 group-hover:scale-[1.04] group-hover:border-gold/75 group-hover:shadow-[0_24px_55px_rgba(0,0,0,0.92),0_0_45px_rgba(255,215,0,0.34)]"
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+              );
+
+              return (
+                <motion.article
+                  key={p.slug}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: i * 0.08 }}
+                  whileHover={{ y: -6 }}
+                  className="group relative flex flex-col overflow-hidden rounded-3xl border border-border/70 bg-surface/65 shadow-xl backdrop-blur-xl transition-all duration-300 hover:border-gold/60 hover:shadow-[0_20px_60px_-20px_rgba(255,215,0,0.35)]"
                 >
-                  {/* Luxury ambient gold backdrop gradient */}
-                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.22)_0%,rgba(90,65,12,0.12)_48%,rgba(10,9,7,0.95)_100%)]" />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/75" />
+                  {/* Thumbnail Image Link */}
+                  {isGameZone ? (
+                    <div className="relative flex aspect-[5/4] flex-col overflow-hidden bg-[#0b0a08]">
+                      {/* Luxury ambient gold backdrop gradient */}
+                      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.22)_0%,rgba(90,65,12,0.12)_48%,rgba(10,9,7,0.95)_100%)]" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/75" />
 
-                  <ProjectCardBadgeBar project={p} />
+                      <ProjectCardBadgeBar project={p} />
 
-                  {/* Main Application Icon filling container cleanly */}
-                  <div className="relative z-10 flex flex-1 items-center justify-center px-3.5 pb-3.5 pt-1 overflow-hidden">
-                    <ResilientImage
-                      src={p.icon || p.image}
-                      alt={`${p.title} application icon`}
-                      width={512}
-                      height={512}
-                      loading="lazy"
-                      fallbackLabel="App icon"
-                      containerClassName="relative h-full w-auto max-w-full aspect-square overflow-hidden rounded-[1.45rem] border border-gold/40 bg-black/50 shadow-[0_18px_45px_rgba(0,0,0,0.85),0_0_32px_rgba(255,215,0,0.2)] transition-all duration-500 group-hover:scale-[1.04] group-hover:border-gold/75 group-hover:shadow-[0_24px_55px_rgba(0,0,0,0.92),0_0_45px_rgba(255,215,0,0.34)]"
-                      className="h-full w-full object-contain"
-                    />
-                  </div>
-                </Link>
-
-                {/* Card Content */}
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <div className="flex items-center justify-between text-xs uppercase tracking-widest text-muted-foreground">
-                    <span className="font-medium text-gold/90">{p.cat}</span>
-                    <span className="text-muted-foreground/80">
-                      V{p.version} · {p.platform.toUpperCase()}
-                    </span>
-                  </div>
-
-                  <div className="mt-2.5 flex items-start justify-between gap-3">
-                    <h2 className="font-display text-2xl font-bold tracking-tight text-white group-hover:text-gold transition-colors">
-                      {p.title}
-                    </h2>
-                    <Link
-                      to="/projects/$slug"
-                      params={{ slug: p.slug }}
-                      aria-label={`View ${p.title} details`}
-                      className="text-muted-foreground hover:text-gold"
-                    >
-                      <ArrowUpRight className="h-5 w-5 shrink-0 text-gold transition-transform group-hover:rotate-45" />
-                    </Link>
-                  </div>
-
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-foreground/80">
-                    {p.short}
-                  </p>
-
-                  {/* Highlights / Stats chips if available */}
-                  {p.stats && p.stats.length > 0 && (
-                    <div className="mt-4 grid grid-cols-2 gap-2 rounded-2xl border border-white/5 bg-black/40 p-3">
-                      {p.stats.slice(0, 2).map((st) => (
-                        <div key={st.label} className="text-center">
-                          <div className="text-xs font-semibold text-gold">
-                            {st.label.toLowerCase().includes("download")
-                              ? `${st.value} Downloads`
-                              : st.value}
-                          </div>
-                          <div className="text-[10px] text-muted-foreground">{st.label}</div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Technology Tags */}
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {p.technologies.slice(0, 4).map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-full border border-gold/20 bg-gold/5 px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-foreground/80"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="mt-6 flex flex-wrap items-center gap-2.5 pt-2 border-t border-border/50">
-                    <Link
-                      to="/projects/$slug"
-                      params={{ slug: p.slug }}
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-2.5 text-xs font-semibold text-gold transition-all hover:bg-gold hover:text-primary-foreground"
-                    >
-                      View Project
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
-
-                    {p.download && (
                       <a
                         href={p.download}
                         target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-surface/70 px-3.5 py-2.5 text-xs font-medium text-foreground/90 transition-colors hover:border-gold/40 hover:text-gold"
-                        title="Download on Google Play"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${p.title} on Google Play Store`}
+                        className="relative z-10 flex flex-1 flex-col overflow-hidden"
                       >
-                        <Download className="h-3.5 w-3.5 text-emerald-400" />
-                        <span className="hidden sm:inline">Google Play</span>
+                        {mediaIcon}
                       </a>
-                    )}
+                    </div>
+                  ) : (
+                    <Link
+                      to="/projects/$slug"
+                      params={{ slug: p.slug }}
+                      className="relative flex aspect-[5/4] flex-col overflow-hidden bg-[#0b0a08]"
+                    >
+                      {/* Luxury ambient gold backdrop gradient */}
+                      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.22)_0%,rgba(90,65,12,0.12)_48%,rgba(10,9,7,0.95)_100%)]" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/75" />
 
-                    {p.status === "Coming Soon" && !p.download && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-950/60 px-3.5 py-2.5 text-xs font-semibold text-amber-300">
-                        <Clock className="h-3.5 w-3.5 text-amber-300" />
-                        <span>Coming Soon</span>
+                      <ProjectCardBadgeBar project={p} />
+
+                      {/* Main Application Icon filling container cleanly */}
+                      {mediaIcon}
+                    </Link>
+                  )}
+
+                  {/* Card Content */}
+                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+                    <div className="flex items-center justify-between text-xs uppercase tracking-widest text-muted-foreground">
+                      <span className="font-medium text-gold/90">{p.cat}</span>
+                      <span className="text-muted-foreground/80">
+                        V{p.version} · {p.platform.toUpperCase()}
                       </span>
+                    </div>
+
+                    <div className="mt-2.5 flex items-start justify-between gap-3">
+                      {isGameZone ? (
+                        <a
+                          href={p.download}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-display text-2xl font-bold tracking-tight text-white group-hover:text-gold transition-colors"
+                        >
+                          {p.title}
+                        </a>
+                      ) : (
+                        <h2 className="font-display text-2xl font-bold tracking-tight text-white group-hover:text-gold transition-colors">
+                          {p.title}
+                        </h2>
+                      )}
+                      {isGameZone ? (
+                        <a
+                          href={p.download}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${p.title} on Google Play Store`}
+                          className="text-muted-foreground hover:text-gold"
+                        >
+                          <ArrowUpRight className="h-5 w-5 shrink-0 text-gold transition-transform group-hover:rotate-45" />
+                        </a>
+                      ) : (
+                        <Link
+                          to="/projects/$slug"
+                          params={{ slug: p.slug }}
+                          aria-label={`View ${p.title} details`}
+                          className="text-muted-foreground hover:text-gold"
+                        >
+                          <ArrowUpRight className="h-5 w-5 shrink-0 text-gold transition-transform group-hover:rotate-45" />
+                        </Link>
+                      )}
+                    </div>
+
+                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-foreground/80">
+                      {p.short}
+                    </p>
+
+                    {/* Highlights / Stats chips if available */}
+                    {p.stats && p.stats.length > 0 && (
+                      <div className="mt-4 grid grid-cols-2 gap-2 rounded-2xl border border-white/5 bg-black/40 p-3">
+                        {p.stats.slice(0, 2).map((st) => (
+                          <div key={st.label} className="text-center">
+                            <div className="text-xs font-semibold text-gold">
+                              {st.label.toLowerCase().includes("download")
+                                ? `${st.value} Downloads`
+                                : st.value}
+                            </div>
+                            <div className="text-[10px] text-muted-foreground">{st.label}</div>
+                          </div>
+                        ))}
+                      </div>
                     )}
 
-                    {p.liveDemo && (
-                      <a
-                        href={p.liveDemo}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-surface/70 px-3.5 py-2.5 text-xs font-medium text-foreground/90 transition-colors hover:border-gold/40 hover:text-gold"
-                        title="Live Demo"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5 text-gold" />
-                        <span className="hidden sm:inline">Demo</span>
-                      </a>
-                    )}
+                    {/* Technology Tags */}
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {p.technologies.slice(0, 4).map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-full border border-gold/20 bg-gold/5 px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-foreground/80"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="mt-6 flex flex-wrap items-center gap-2.5 pt-2 border-t border-border/50">
+                      {isGameZone ? (
+                        <>
+                          <a
+                            href={p.download}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-2.5 text-xs font-semibold text-gold transition-all hover:bg-gold hover:text-primary-foreground"
+                          >
+                            <GooglePlayIcon className="h-3.5 w-3.5 shrink-0" />
+                            View on Google Play
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                          <Link
+                            to="/projects/$slug"
+                            params={{ slug: p.slug }}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-surface/70 px-3.5 py-2.5 text-xs font-medium text-foreground/90 transition-colors hover:border-gold/40 hover:text-gold"
+                          >
+                            Case Study
+                          </Link>
+                        </>
+                      ) : (
+                        <>
+                          <Link
+                            to="/projects/$slug"
+                            params={{ slug: p.slug }}
+                            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-2.5 text-xs font-semibold text-gold transition-all hover:bg-gold hover:text-primary-foreground"
+                          >
+                            View Project
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </Link>
+
+                          {p.download && (
+                            <a
+                              href={p.download}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-surface/70 px-3.5 py-2.5 text-xs font-medium text-foreground/90 transition-colors hover:border-gold/40 hover:text-gold"
+                              title="Download on Google Play"
+                            >
+                              <Download className="h-3.5 w-3.5 text-emerald-400" />
+                              <span className="hidden sm:inline">Google Play</span>
+                            </a>
+                          )}
+                        </>
+                      )}
+
+                      {p.status === "Coming Soon" && !p.download && (
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-950/60 px-3.5 py-2.5 text-xs font-semibold text-amber-300">
+                          <Clock className="h-3.5 w-3.5 text-amber-300" />
+                          <span>Coming Soon</span>
+                        </span>
+                      )}
+
+                      {p.liveDemo && (
+                        <a
+                          href={p.liveDemo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-surface/70 px-3.5 py-2.5 text-xs font-medium text-foreground/90 transition-colors hover:border-gold/40 hover:text-gold"
+                          title="Live Demo"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5 text-gold" />
+                          <span className="hidden sm:inline">Demo</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </motion.article>
-            ))}
+                </motion.article>
+              );
+            })}
           </div>
 
           {filteredProjects.length === 0 && (
